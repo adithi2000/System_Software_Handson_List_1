@@ -1,0 +1,56 @@
+🔎 What your code does
+int retval = fork();
+if(!retval) {
+    // Child process
+    printf("Before Zombie pid = %d, ppid = %d\n", getpid(), getppid());
+}
+else {
+    // Parent process
+    printf("this is parent pid = %d\n", getpid());
+    sleep(25); // keep parent alive
+}
+
+
+fork() creates a child process.
+
+In the child (retval == 0), you print PID and PPID. Then child exits immediately (implicitly returns from main).
+
+In the parent, you print its PID and then sleep for 25 seconds.
+
+⚡ Why it becomes a Zombie
+
+When the child exits, the kernel keeps an entry in the process table (exit status, PID, etc.) so the parent can later wait() for it.
+
+Since the parent does not call wait() but is still alive (because of sleep(25)), the child process stays in Zombie state.
+
+You can verify this while it runs:
+
+gcc zombie.c -o zombie
+./zombie &
+ps -l
+
+
+Look for the child process with STAT = Z (Zombie).
+
+✅ Cleaner version (explicit child exit)
+
+To make it obvious the child terminates and becomes Zombie:
+
+#include <unistd.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(void) {
+    int retval = fork();
+
+    if (retval == 0) {
+        // Child
+        printf("Before Zombie pid = %d, ppid = %d\n", getpid(), getppid());
+        exit(0);   // child exits immediately → becomes zombie
+    } else {
+        // Parent
+        printf("This is parent pid = %d\n", getpid());
+        sleep(25); // parent alive, but does not reap child
+    }
+    return 0;
+}

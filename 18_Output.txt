@@ -1,0 +1,34 @@
+adithi@DESKTOP-B2HISG8:~/handson_1$ ./18c
+Select train number :
+1
+before entering CS
+Read Lock will be implemented
+In CS
+Train number entered 1
+ticket count 0
+Finish Read
+adithi@DESKTOP-B2HISG8:~/handson_1$ ./18c
+Select train number :
+1
+before entering CS
+Write Lock already implemented
+Write Lock already implemented
+Write Lock already implemented
+Read Lock will be implemented
+In CS
+Train number entered 1
+ticket count 1
+Finish Read
+
+adithi@DESKTOP-B2HISG8:~/handson_1$ ./18a
+adithi@DESKTOP-B2HISG8:~/handson_1$ ./18b
+Select train number :
+1
+Write Lock will be implemented
+before entering CS
+In CS
+Train number entered 1
+Initial ticket count 0
+New ticket count will be 1
+To book the ticket press Enter
+

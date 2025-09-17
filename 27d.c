@@ -1,0 +1,94 @@
+/*
+ ==========================================================================================================
+Program: 27d.c
+Author : Adithi P
+Descritpion :Write a program to execute ls -Rl by the following system calls
+b. execv
+Date : 6th September,2025
+===========================================================================================================
+*/
+/* for Info:
+ * execv(const char *path, char *const argv[])
+
+Parameters:
+
+path: Full path of the program.
+
+argv: Array of argument strings, terminated by NULL.
+
+argv[0]: Program name ("ls").
+
+argv[1], argv[2], … are command-line args. */
+
+#include<stdio.h>
+#include<unistd.h>
+#include<stdlib.h>
+int main(void) {
+    char *const args[] = {"ls", "-Rl", NULL};
+
+    printf("Using execv:\n");
+    execv("/bin/ls", args);
+
+    perror("execv failed");
+}
+/* Output:
+ * adithi@DESKTOP-B2HISG8:~/handson_1$ vi 27d.c
+adithi@DESKTOP-B2HISG8:~/handson_1$ cc 27d.c
+adithi@DESKTOP-B2HISG8:~/handson_1$ !.
+./a.out
+Using execv:
+.:
+total 212
+-rw-r--r-- 1 adithi adithi   346 Aug 12 15:17 1.c
+-rw-r--r-- 1 adithi adithi   341 Aug 19 09:31 10.c
+-rw-r--r-- 1 adithi adithi   332 Aug 19 09:32 11.c
+-rw-r--r-- 1 adithi adithi   560 Aug 13 14:18 12.c
+-rw-r--r-- 1 adithi adithi   504 Aug 18 17:34 13.c
+-rw-r--r-- 1 adithi adithi  1136 Aug 19 09:31 14.c
+-rw-r--r-- 1 adithi adithi   153 Aug 13 16:12 15.c
+-rw-r--r-- 1 adithi adithi   554 Aug 14 09:40 16.c
+-rw-r--r-- 1 adithi adithi   657 Aug 14 09:44 16b.c
+-rw-r--r-- 1 adithi adithi   317 Aug 14 09:50 17a_db.c
+-rw-r--r-- 1 adithi adithi   686 Aug 18 16:49 17b.c
+-rw-r--r-- 1 adithi adithi   353 Aug 18 16:56 18a.c
+-rw-r--r-- 1 adithi adithi   966 Aug 18 17:11 18b.c
+-rw-r--r-- 1 adithi adithi   933 Aug 28 09:37 19.c
+-rw-r--r-- 1 adithi adithi   736 Aug 28 09:46 19_1.c
+-rw-r--r-- 1 adithi adithi   172 Aug 12 15:21 1b.c
+-rw-r--r-- 1 adithi adithi    67 Aug 12 15:23 2.c
+-rw-r--r-- 1 adithi adithi   714 Aug 28 09:54 20.c
+-rw-r--r-- 1 adithi adithi   632 Aug 28 09:55 21.c
+-rw-r--r-- 1 adithi adithi  1201 Aug 23 11:46 22.c
+-rw-r--r-- 1 adithi adithi   821 Aug 23 12:09 23.c
+-rw-r--r-- 1 adithi adithi  1459 Aug 23 11:54 23_c_descp.txt
+-rw-r--r-- 1 adithi adithi   627 Aug 31 03:37 24.c
+-rw-r--r-- 1 adithi adithi  1133 Aug 31 04:11 25.c
+-rw-r--r-- 1 adithi adithi  3736 Aug 31 04:33 26.c
+-rw-r--r-- 1 adithi adithi  3759 Aug 31 14:26 27a.c
+-rw-r--r-- 1 adithi adithi  3822 Aug 31 14:31 27b.c
+-rw-r--r-- 1 adithi adithi  3425 Aug 31 14:36 27c.c
+-rw-r--r-- 1 adithi adithi   533 Aug 31 14:43 27d.c
+-rw-r--r-- 1 adithi adithi   178 Aug 13 13:03 3.c
+-rw-r--r-- 1 adithi adithi   218 Aug 13 13:07 4.c
+-rw-r--r-- 1 adithi adithi   311 Aug 13 13:09 5.c
+-rw-r--r-- 1 adithi adithi   198 Aug 19 09:32 6.c
+-rw-r--r-- 1 adithi adithi   288 Aug 13 13:18 7.c
+-rw-r--r-- 1 adithi adithi   471 Aug 19 09:35 8.c
+-rwxrwxr-x 1 adithi adithi 16136 Aug 19 09:23 8.out
+-rw-r--r-- 1 adithi adithi   840 Aug 19 09:32 9.c
+-rwxr-xr-x 1 adithi adithi 16096 Aug 31 14:43 a.out
+-rwxr--r-- 1 adithi adithi     4 Aug 14 09:51 db
+-rwxr--r-- 2 adithi adithi    17 Aug 12 15:17 file1
+-rwxr--r-- 1 adithi adithi     0 Aug 13 13:03 file2
+-rwxr--r-- 1 adithi adithi    60 Aug 13 13:23 file3
+-rwxr--r-- 1 adithi adithi   100 Aug 13 13:39 file4
+-rwxr--r-- 1 adithi adithi    30 Aug 13 13:40 file5
+-rwxr--r-- 1 adithi adithi     0 Aug 13 13:09 file6
+-rwxr--r-- 1 adithi adithi     0 Aug 13 13:09 file7
+-rwxr--r-- 1 adithi adithi    55 Aug 23 11:45 fork_test.txt
+-rwxr--r-- 2 adithi adithi    17 Aug 12 15:17 hardlink.txt
+-rw-r--r-- 1 adithi adithi  3979 Aug 23 11:21 info.txt
+prwxr--r-- 1 adithi adithi     0 Aug 12 15:21 myfifo1
+-rwxr--r-- 1 adithi adithi    24 Aug 18 17:11 record.txt
+lrwxrwxrwx 1 adithi adithi     5 Aug 12 15:17 softlink.txt -> file1 */
+
